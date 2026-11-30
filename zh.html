@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Markdown 编辑器 — 富文本转 Markdown</title>
+  <meta name="description" content="随心写作，Markdown 随身带走。一个完全在浏览器中运行的自包含富文本转 Markdown 编辑器。">
+  <meta name="keywords" content="markdown editor, rich text to markdown, markdown converter, markdown editor online, free markdown editor, write markdown, export markdown, no sign-up editor">
+  <meta name="author" content="Text Kit">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://jctansg.github.io/markdownedit/zh.html">
+  <link rel="alternate" hreflang="en" href="https://jctansg.github.io/markdownedit/">
+  <link rel="alternate" hreflang="zh" href="https://jctansg.github.io/markdownedit/zh.html">
+  <link rel="alternate" hreflang="hi" href="https://jctansg.github.io/markdownedit/hi.html">
+  <link rel="alternate" hreflang="es" href="https://jctansg.github.io/markdownedit/es.html">
+  <link rel="alternate" hreflang="fr" href="https://jctansg.github.io/markdownedit/fr.html">
+  <link rel="alternate" hreflang="id" href="https://jctansg.github.io/markdownedit/id.html">
+  <link rel="alternate" hreflang="pt" href="https://jctansg.github.io/markdownedit/pt.html">
+  <link rel="alternate" hreflang="ru" href="https://jctansg.github.io/markdownedit/ru.html">
+  <link rel="alternate" hreflang="ar" href="https://jctansg.github.io/markdownedit/ar.html">
+  <link rel="alternate" hreflang="ja" href="https://jctansg.github.io/markdownedit/ja.html">
+  <link rel="alternate" hreflang="ko" href="https://jctansg.github.io/markdownedit/ko.html">
+<link rel="alternate" hreflang="vn" href="https://jctansg.github.io/markdownedit/vn.html">
+<link rel="alternate" hreflang="x-default" href="https://jctansg.github.io/markdownedit/">
+  <meta property="og:url" content="https://jctansg.github.io/markdownedit/zh.html">
+  <meta property="og:title" content="Markdown 编辑器 — 富文本转 Markdown">
+  <meta property="og:description" content="随心写作，Markdown 随身带走。一个完全在浏览器中运行的自包含富文本转 Markdown 编辑器。">
+  <meta property="og:site_name" content="Text Kit">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ar_SA">
+  <meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:image" content="https://jctansg.github.io/markdownedit/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Markdown Edit — write naturally, take Markdown with you, free in your browser">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Markdown 编辑器 — 富文本转 Markdown">
+  <meta name="twitter:description" content="随心写作，Markdown 随身带走。一个完全在浏览器中运行的自包含富文本转 Markdown 编辑器。">
+  <meta name="twitter:image" content="https://jctansg.github.io/markdownedit/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "url": "https://jctansg.github.io/markdownedit/zh.html",
+  "inLanguage": "zh",
+  "name": "Markdown Edit",
+  "description": "随心写作，Markdown 随身带走。一个完全在浏览器中运行的自包含富文本转 Markdown 编辑器。",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Rich text writing with live Markdown preview",
+    "Formatting toolbar, keyboard shortcuts and undo history",
+    "Autosaves drafts in the browser, exports .md files",
+    "100% private — documents never leave your device"
+  ]
+}
+</script>
+  <link rel="stylesheet" href="style.css">
+  <!-- PWA: manifest makes the page installable; icon.svg is the app icon. -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+</head>
+<body>
+  <svg class="sr-only" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-page" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-4-4L5 15z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .3c0 1.8-2.5 1.9-2.5 3.7M12 16h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M3 9h11a6 6 0 0 1 0 12"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m16 4 5 5-5 5M21 9H10a6 6 0 0 0 0 12"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-codeblock" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="m9 8-4 4 4 4m6-8 4 4-4 4"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.01M3 12h.01M3 18h.01" stroke-width="2"/></symbol>
+    <symbol id="i-ordered" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M3 3h1v6M2 9h4M2 14c0-2 4-2 4 0s-4 3-4 6h4"/></symbol>
+    <symbol id="i-indent" viewBox="0 0 24 24"><path d="M11 5h10M11 12h10M3 19h18M3 7l4 5-4 5"/></symbol>
+    <symbol id="i-outdent" viewBox="0 0 24 24"><path d="M11 5h10M11 12h10M3 19h18M7 7l-4 5 4 5"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 13H2V5h8v8c0 4-2 6-5 7m12-7h-3V5h8v8c0 4-2 6-5 7"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 7-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2-1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 0)"/></symbol>
+    <symbol id="i-divider" viewBox="0 0 24 24"><path d="M3 12h18M9 5h6M9 19h6" /><path d="M3 6h.01M21 6h.01M3 18h.01M21 18h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4"/></symbol>
+    <symbol id="i-wrap" viewBox="0 0 24 24"><path d="M3 5h18M3 10h14a4 4 0 0 1 0 8h-5m3-3-3 3 3 3M3 15h4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C10 2 3 7 4 14c.5 4 5 6 9 4 5-3 7-9 7-15ZM3 21 14 10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" data-i18n-attr="aria-label:brand.aria">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="#i-page"/></svg></span>
+        <span class="brand-name">markdown</span>
+      </div>
+      <nav class="header-actions" data-i18n-attr="aria-label:nav.aria">
+        <div class="lang-select" id="langSelect">
+          <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="lang-full">English</span><span class="lang-code">EN</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-menu" role="listbox" hidden>
+            <li role="option" data-value="index.html" data-full="English" data-code="EN" aria-selected="false">English</li>
+            <li role="option" data-value="zh.html" data-full="中文" data-code="ZH" aria-selected="true">中文</li>
+            <li role="option" data-value="hi.html" data-full="हिन्दी" data-code="HI" aria-selected="false">हिन्दी</li>
+            <li role="option" data-value="es.html" data-full="Español" data-code="ES" aria-selected="false">Español</li>
+            <li role="option" data-value="fr.html" data-full="Français" data-code="FR" aria-selected="false">Français</li>
+            <li role="option" data-value="id.html" data-full="Bahasa Indonesia" data-code="ID" aria-selected="false">Bahasa Indonesia</li>
+            <li role="option" data-value="pt.html" data-full="Português" data-code="PT" aria-selected="false">Português</li>
+            <li role="option" data-value="ru.html" data-full="Русский" data-code="RU" aria-selected="false">Русский</li>
+            <li role="option" data-value="ar.html" data-full="العربية" data-code="AR" aria-selected="false">العربية</li>
+            <li role="option" data-value="ja.html" data-full="日本語" data-code="JA" aria-selected="false">日本語</li>
+            <li role="option" data-value="ko.html" data-full="한국어" data-code="KO" aria-selected="false">한국어</li>
+            <li role="option" data-value="vn.html" data-full="Tiếng Việt" data-code="VN" aria-selected="false">Tiếng Việt</li>
+          </ul>
+        </div>
+        <button class="shareBtn" id="shareBtn" type="button" data-i18n-attr="aria-label:nav.share;title:nav.share" aria-label="Share" title="Share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span class="shareTxt" data-i18n="nav.share">Share</span>
+        </button>
+        <button class="button quiet help-button" id="help-button" data-i18n-attr="aria-label:btn.help;title:btn.help" aria-label="Quick guide" title="Quick guide"><svg aria-hidden="true"><use href="#i-help"/></svg><span data-i18n="btn.help">Quick guide</span></button>
+        <button class="button new-button" id="new-button" data-i18n-attr="aria-label:btn.new;title:btn.new" aria-label="New document" title="New document"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="btn.new">New document</span></button>
+        <button class="button primary" id="export-button" data-i18n-attr="aria-label:btn.export;title:btn.export"><svg aria-hidden="true"><use href="#i-download"/></svg><span><span data-i18n="btn.export">Export</span></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="storage-notice" id="storage-notice" role="status" hidden></div>
+
+    <div class="workspace">
+      <section class="panel editor-panel" aria-labelledby="writing-title">
+        <div class="panel-header">
+          <div class="panel-title filename-title"><svg aria-hidden="true"><use href="#i-file"/></svg><h2 class="filename-heading" id="writing-title" aria-label="a-little-inspiration.md"><label for="filename" class="sr-only" data-i18n="file.label">File name</label><input id="filename" value="a-little-inspiration.md" maxlength="100" autocomplete="off" spellcheck="false" data-i18n-attr="title:file.rename" title="Rename file"></h2></div>
+          <div class="panel-header-actions">
+            <button class="icon-button" id="undo-button" data-i18n-attr="aria-label:btn.undo;title:btn.undoTitle" aria-label="Undo" title="Undo (⌘ / Ctrl Z)" disabled><svg aria-hidden="true"><use href="#i-undo"/></svg></button>
+            <button class="icon-button" id="redo-button" data-i18n-attr="aria-label:btn.redo;title:btn.redoTitle" aria-label="Redo" title="Redo (⌘ / Ctrl Shift Z)" disabled><svg aria-hidden="true"><use href="#i-redo"/></svg></button>
+          </div>
+        </div>
+        <div class="format-toolbar" id="format-toolbar" role="toolbar" data-i18n-attr="aria-label:tb.aria" aria-label="Text formatting" aria-controls="editor">
+          <label class="sr-only" for="block-select" data-i18n="tb.paragraphStyle">Paragraph style</label>
+          <select class="block-select" id="block-select" data-i18n-attr="title:tb.paragraphStyle" title="Paragraph style"><option value="p" data-i18n="block.p">Paragraph</option><option value="h1" data-i18n="block.h1">Heading 1</option><option value="h2" data-i18n="block.h2">Heading 2</option><option value="h3" data-i18n="block.h3">Heading 3</option><option value="h4" data-i18n="block.h4">Heading 4</option><option value="h5" data-i18n="block.h5">Heading 5</option><option value="h6" data-i18n="block.h6">Heading 6</option></select>
+          <span class="toolbar-divider" aria-hidden="true"></span>
+          <div class="toolbar-group" data-i18n-attr="aria-label:tb.groupEmphasis" aria-label="Text emphasis">
+            <button class="toolbar-button" data-command="bold" data-i18n-attr="aria-label:tb.bold;title:tb.boldTitle" aria-label="Bold" title="Bold (⌘ / Ctrl B)" aria-pressed="false"><strong>B</strong></button>
+            <button class="toolbar-button" data-command="italic" data-i18n-attr="aria-label:tb.italic;title:tb.italicTitle" aria-label="Italic" title="Italic (⌘ / Ctrl I)" aria-pressed="false"><em>I</em></button>
+            <button class="toolbar-button" data-command="strikeThrough" data-i18n-attr="aria-label:tb.strike;title:tb.strike" aria-label="Strikethrough" title="Strikethrough" aria-pressed="false"><span class="strike-letter">S</span></button>
+            <button class="toolbar-button" data-action="inline-code" data-i18n-attr="aria-label:tb.inlineCode;title:tb.inlineCode" aria-label="Inline code" title="Inline code" aria-pressed="false"><svg aria-hidden="true"><use href="#i-code"/></svg></button>
+          </div>
+          <span class="toolbar-divider" aria-hidden="true"></span>
+          <button class="toolbar-button" id="link-button" data-action="link" data-i18n-attr="aria-label:tb.link;title:tb.linkTitle" aria-label="Insert or edit link" title="Insert or edit link (⌘ / Ctrl K)" aria-pressed="false"><svg aria-hidden="true"><use href="#i-link"/></svg></button>
+          <span class="toolbar-divider optional" aria-hidden="true"></span>
+          <div class="toolbar-group" data-i18n-attr="aria-label:tb.groupLists" aria-label="Lists">
+            <button class="toolbar-button" data-command="insertUnorderedList" data-i18n-attr="aria-label:tb.bullet;title:tb.bullet" aria-label="Bullet list" title="Bullet list" aria-pressed="false"><svg aria-hidden="true"><use href="#i-list"/></svg></button>
+            <button class="toolbar-button" data-command="insertOrderedList" data-i18n-attr="aria-label:tb.numbered;title:tb.numbered" aria-label="Numbered list" title="Numbered list" aria-pressed="false"><svg aria-hidden="true"><use href="#i-ordered"/></svg></button>
+            <button class="toolbar-button" data-command="outdent" data-i18n-attr="aria-label:tb.outdent;title:tb.outdentTitle" aria-label="Decrease list indent" title="Decrease list indent (Shift Tab)" disabled><svg aria-hidden="true"><use href="#i-outdent"/></svg></button>
+            <button class="toolbar-button" data-command="indent" data-i18n-attr="aria-label:tb.indent;title:tb.indentTitle" aria-label="Increase list indent" title="Increase list indent (Tab)" disabled><svg aria-hidden="true"><use href="#i-indent"/></svg></button>
+          </div>
+          <span class="toolbar-divider optional" aria-hidden="true"></span>
+          <div class="toolbar-group" data-i18n-attr="aria-label:tb.groupBlocks" aria-label="Blocks">
+            <button class="toolbar-button" data-action="quote" data-i18n-attr="aria-label:tb.quote;title:tb.quote" aria-label="Block quote" title="Block quote" aria-pressed="false"><svg aria-hidden="true"><use href="#i-quote"/></svg></button>
+            <button class="toolbar-button" data-action="code-block" data-i18n-attr="aria-label:tb.codeBlock;title:tb.codeBlock" aria-label="Code block" title="Code block" aria-pressed="false"><svg aria-hidden="true"><use href="#i-codeblock"/></svg></button>
+            <button class="toolbar-button" data-action="divider" data-i18n-attr="aria-label:tb.divider;title:tb.divider" aria-label="Insert divider" title="Insert divider"><svg aria-hidden="true"><use href="#i-divider"/></svg></button>
+          </div>
+        </div>
+        <div class="editor-scroll" id="editor-scroll">
+          <div class="rich-editor" id="editor" contenteditable="true" role="textbox" data-i18n-attr="aria-label:editor.aria;data-placeholder:editor.placeholder" aria-label="Rich text editor" aria-multiline="true" data-placeholder="A good place to begin…" spellcheck="true"></div>
+        </div>
+        <div class="panel-footer"><span id="writing-stats">0 words · 0 characters</span><span class="reading-time"><svg aria-hidden="true"><use href="#i-clock"/></svg><span id="reading-time">1 min read</span></span></div>
+      </section>
+
+      <section class="panel markdown-panel" aria-labelledby="markdown-title">
+        <div class="panel-header">
+          <div class="panel-title"><svg aria-hidden="true"><use href="#i-code"/></svg><h2 id="markdown-title">Markdown</h2><span class="live-badge" data-i18n="badge.live">Live</span></div>
+          <div class="panel-header-actions">
+            <button class="icon-button" id="wrap-button" data-i18n-attr="aria-label:btn.wrapAria;title:btn.wrapTitle" aria-label="Wrap Markdown lines" title="Wrap long lines" aria-pressed="true"><svg aria-hidden="true"><use href="#i-wrap"/></svg></button>
+            <button class="button copy-button" id="copy-button"><svg aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="btn.copy">Copy</span></button>
+          </div>
+        </div>
+        <div class="file-tabbar"><div class="file-tab"><svg aria-hidden="true"><use href="#i-file"/></svg><span id="output-filename">a-little-inspiration.md</span></div><span class="output-hint"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hint.ready">Ready to take with you</span></span></div>
+        <div class="source-scroll" id="source-scroll"><pre class="markdown-source wrap" id="markdown-source" tabindex="0" data-i18n-attr="aria-label:md.aria" aria-label="Markdown output"><code id="markdown-lines"></code></pre></div>
+        <div class="panel-footer"><span class="format-note"><svg aria-hidden="true"><use href="#i-file"/></svg>Markdown · UTF-8</span><span id="output-stats">0 lines</span></div>
+      </section>
+    </div>
+    <div class="workspace-bottom">
+      <span class="save-status" id="save-status"><svg aria-hidden="true"><use href="#i-check"/></svg><span id="save-label" data-i18n="save.example">An example to make your own</span></span>
+      <span class="shortcuts-note"><kbd id="modifier-key">⌘</kbd><kbd>B</kbd> <span data-i18n="kbd.bold">bold</span> <span aria-hidden="true">·</span> <kbd id="modifier-key-2">⌘</kbd><kbd>K</kbd> <span data-i18n="kbd.link">link</span></span>
+      <span class="bottom-note"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="foot.privacy">Everything stays in your browser.</span></span>
+    </div>
+  </main>
+  <footer class="siteFoot">
+    <div class="footRow">
+      <div class="footIcons">
+        <button class="footIcon" id="footShare" type="button" data-i18n-attr="aria-label:foot.share;title:foot.share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+        <button class="footIcon" id="contactBtn" data-contact-open type="button" data-i18n-attr="aria-label:foot.contact;title:foot.contact" aria-label="Contact" title="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></button>
+        <a class="footIcon" href="https://github.com/jctansg" target="_blank" rel="noopener" data-i18n-attr="aria-label:foot.gh;title:foot.gh" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.11-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="link-dialog" aria-labelledby="link-title">
+    <form id="link-form">
+      <div class="dialog-header"><h2 id="link-title" data-i18n="dlg.link.title">Make a connection.</h2><button type="button" class="icon-button" data-close data-i18n-attr="aria-label:dlg.link.close" aria-label="Close link editor"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <p data-i18n="dlg.link.desc">Give your words somewhere to go.</p>
+      <label class="field"><span data-i18n="dlg.link.text">Text to display</span><input id="link-text" maxlength="4000" autocomplete="off" data-i18n-attr="placeholder:dlg.link.textPh" placeholder="A few good words"></label>
+      <label class="field"><span data-i18n="dlg.link.url">Link destination</span><input id="link-url" type="text" inputmode="url" maxlength="8000" autocomplete="off" spellcheck="false" placeholder="https://example.com" required aria-describedby="link-error"><small data-i18n="dlg.link.urlHint">Web addresses, email links, and relative document paths work here.</small></label>
+      <div class="form-error" id="link-error" role="alert" hidden></div>
+      <div class="dialog-actions"><button type="button" class="button quiet remove-link" id="remove-link" data-i18n="dlg.link.remove" hidden>Remove link</button><button type="button" class="button" data-close data-i18n="dlg.cancel">Cancel</button><button type="submit" class="button primary" data-i18n="dlg.link.save">Save link</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="new-dialog" aria-labelledby="new-title">
+    <div class="dialog-header"><h2 id="new-title" data-i18n="dlg.new.title">Turn a fresh page?</h2><button class="icon-button" data-close data-i18n-attr="aria-label:dlg.close" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p data-i18n="dlg.new.desc">This replaces the current draft with a blank document. Export your Markdown first if you want to keep a copy.</p>
+    <div class="dialog-actions"><button class="button" data-close autofocus data-i18n="dlg.new.keep">Keep writing</button><button class="button primary" id="confirm-new" data-i18n="btn.new">New document</button></div>
+  </dialog>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-header"><h2 id="help-title" data-i18n="dlg.help.title">Just bring your words.</h2><button class="icon-button" data-close data-i18n-attr="aria-label:dlg.help.close" aria-label="Close guide"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p data-i18n="dlg.help.desc">Write on the left. Your Markdown takes shape on the right.</p>
+    <div class="guide-steps">
+      <div class="guide-step"><span class="step-icon"><svg aria-hidden="true"><use href="#i-pen"/></svg></span><div><h3 data-i18n="help.s1t">Write like you always do</h3><p data-i18n="help.s1p">Click anywhere in the document and start typing. Select words to add emphasis, or choose a heading for the current paragraph.</p></div></div>
+      <div class="guide-step"><span class="step-icon"><svg aria-hidden="true"><use href="#i-list"/></svg></span><div><h3 data-i18n="help.s2t">Add a little structure</h3><p data-i18n="help.s2p">Use lists, links, quotes, code, and dividers. Tab nests a list item; Shift Tab moves it back. Pasted text keeps supported formatting.</p></div></div>
+      <div class="guide-step"><span class="step-icon"><svg aria-hidden="true"><use href="#i-download"/></svg></span><div><h3 data-i18n="help.s3t">Take it anywhere</h3><p data-i18n="help.s3p">Copy the Markdown or export a .md file. Rename the file in the editor header. Drafts are saved in this browser when storage is available.</p></div></div>
+    </div>
+    <div class="guide-shortcuts">
+      <div class="guide-shortcut"><span data-i18n="help.sc.bold">Bold / italic</span><span><kbd>⌘ / Ctrl</kbd> <kbd>B / I</kbd></span></div>
+      <div class="guide-shortcut"><span data-i18n="help.sc.link">Add or edit a link</span><span><kbd>⌘ / Ctrl</kbd> <kbd>K</kbd></span></div>
+      <div class="guide-shortcut"><span data-i18n="help.sc.undo">Undo / redo</span><span><kbd>⌘ / Ctrl</kbd> <kbd>⇧</kbd> <kbd>Z</kbd></span></div>
+      <div class="guide-shortcut"><span data-i18n="help.sc.code">Leave a code block</span><span><kbd>⌘ / Ctrl</kbd> <kbd>Enter</kbd></span></div>
+      <div class="guide-shortcut"><span data-i18n="help.sc.export">Export Markdown</span><span><kbd>⌘ / Ctrl</kbd> <kbd>S</kbd></span></div>
+    </div>
+    <div class="dialog-actions"><button class="button primary" data-close data-i18n="dlg.help.done">Make yourself at home</button></div>
+  </dialog>
+
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <div class="dialog-header"><h2 id="copy-title" data-i18n="dlg.copy.title">Your words, to go.</h2><button class="icon-button" data-close data-i18n-attr="aria-label:dlg.copy.close" aria-label="Close copy dialog"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p data-i18n="dlg.copy.desc">Your browser couldn’t copy automatically. The Markdown is selected below; press ⌘C or Ctrl+C to copy it.</p>
+    <textarea class="copy-area" id="copy-area" data-i18n-attr="aria-label:dlg.copy.area" aria-label="Markdown to copy" readonly spellcheck="false"></textarea>
+    <div class="dialog-actions"><button class="button primary" data-close data-i18n="dlg.done">Done</button></div>
+  </dialog>
+
+  <div class="toast" id="toast"><span id="toast-text"></span><button id="toast-undo" data-i18n="btn.undo" hidden>Undo</button></div>
+  <div class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p style="padding:24px" data-i18n="noscript.text">Enable JavaScript to use the editor. All writing and conversion happen in your browser.</p></noscript>
+  <!-- Bundled Turndown library (https://github.com/mixmark-io/turndown): converts sanitized HTML to Markdown. -->
+  <script id="markdown-converter">
+    /*
+     * Turndown 7.2.0 — https://github.com/mixmark-io/turndown
+     * Embedded so this document works without a network connection.
+     *
+     * MIT License
+     * Copyright (c) 2017 Dom Christie
+     *
+     * Permission is hereby granted, free of charge, to any person obtaining a copy
+     * of this software and associated documentation files (the "Software"), to deal
+     * in the Software without restriction, including without limitation the rights
+     * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+     * copies of the Software, and to permit persons to whom the Software is
+     * furnished to do so, subject to the following conditions:
+     *
+     * The above copyright notice and this permission notice shall be included in all
+     * copies or substantial portions of the Software.
+     *
+     * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+     * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+     * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+     * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+     * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+     * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+     * SOFTWARE.
+     */
+var TurndownService=function(){"use strict";function e(e,n){return Array(n+1).join(e)}
+var n=["ADDRESS","ARTICLE","ASIDE","AUDIO","BLOCKQUOTE","BODY","CANVAS","CENTER","DD","DIR","DIV","DL","DT","FIELDSET","FIGCAPTION","FIGURE","FOOTER","FORM","FRAMESET","H1","H2","H3","H4","H5","H6","HEADER","HGROUP","HR","HTML","ISINDEX","LI","MAIN","MENU","NAV","NOFRAMES","NOSCRIPT","OL","OUTPUT","P","PRE","SECTION","TABLE","TBODY","TD","TFOOT","TH","THEAD","TR","UL"]
+;function t(e){return a(e,n)}var r=["AREA","BASE","BR","COL","COMMAND","EMBED","HR","IMG","INPUT","KEYGEN","LINK","META","PARAM","SOURCE","TRACK","WBR"];function i(e){return a(e,r)
+}var o=["A","TABLE","THEAD","TBODY","TFOOT","TH","TD","IFRAME","SCRIPT","AUDIO","VIDEO"];function a(e,n){return n.indexOf(e.nodeName)>=0}function l(e,n){
+return e.getElementsByTagName&&n.some(function(n){return e.getElementsByTagName(n).length})}var u={};function c(e){return e?e.replace(/(\n+\s*)+/g,"\n"):""}function s(e){
+for(var n in this.options=e,this._keep=[],this._remove=[],this.blankRule={replacement:e.blankReplacement},this.keepReplacement=e.keepReplacement,this.defaultRule={
+replacement:e.defaultReplacement},this.array=[],e.rules)this.array.push(e.rules[n])}function f(e,n,t){for(var r=0;r<e.length;r++){var i=e[r];if(d(i,n,t))return i}}
+function d(e,n,t){var r=e.filter;if("string"==typeof r){if(r===n.nodeName.toLowerCase())return!0}else if(Array.isArray(r)){if(r.indexOf(n.nodeName.toLowerCase())>-1)return!0}else{
+if("function"!=typeof r)throw new TypeError("`filter` needs to be a string, array, or function");if(r.call(e,n,t))return!0}}function p(e){var n=e.nextSibling||e.parentNode
+;return e.parentNode.removeChild(e),n}function h(e,n,t){return e&&e.parentNode===n||t(n)?n.nextSibling||n.parentNode:n.firstChild||n.nextSibling||n.parentNode}u.paragraph={
+filter:"p",replacement:function(e){return"\n\n"+e+"\n\n"}},u.lineBreak={filter:"br",replacement:function(e,n,t){return t.br+"\n"}},u.heading={
+filter:["h1","h2","h3","h4","h5","h6"],replacement:function(n,t,r){var i=Number(t.nodeName.charAt(1))
+;return"setext"===r.headingStyle&&i<3?"\n\n"+n+"\n"+e(1===i?"=":"-",n.length)+"\n\n":"\n\n"+e("#",i)+" "+n+"\n\n"}},u.blockquote={filter:"blockquote",replacement:function(e){
+return"\n\n"+(e=(e=e.replace(/^\n+|\n+$/g,"")).replace(/^/gm,"> "))+"\n\n"}},u.list={filter:["ul","ol"],replacement:function(e,n){var t=n.parentNode
+;return"LI"===t.nodeName&&t.lastElementChild===n?"\n"+e:"\n\n"+e+"\n\n"}},u.listItem={filter:"li",replacement:function(e,n,t){
+e=e.replace(/^\n+/,"").replace(/\n+$/,"\n").replace(/\n/gm,"\n    ");var r=t.bulletListMarker+"   ",i=n.parentNode;if("OL"===i.nodeName){
+var o=i.getAttribute("start"),a=Array.prototype.indexOf.call(i.children,n);r=(o?Number(o)+a:a+1)+".  "}return r+e+(n.nextSibling&&!/\n$/.test(e)?"\n":"")}},u.indentedCodeBlock={
+filter:function(e,n){return"indented"===n.codeBlockStyle&&"PRE"===e.nodeName&&e.firstChild&&"CODE"===e.firstChild.nodeName},replacement:function(e,n,t){
+return"\n\n    "+n.firstChild.textContent.replace(/\n/g,"\n    ")+"\n\n"}},u.fencedCodeBlock={filter:function(e,n){
+return"fenced"===n.codeBlockStyle&&"PRE"===e.nodeName&&e.firstChild&&"CODE"===e.firstChild.nodeName},replacement:function(n,t,r){
+for(var i,o=((t.firstChild.getAttribute("class")||"").match(/language-(\S+)/)||[null,""])[1],a=t.firstChild.textContent,l=r.fence.charAt(0),u=3,c=new RegExp("^"+l+"{3,}","gm");i=c.exec(a);)i[0].length>=u&&(u=i[0].length+1)
+;var s=e(l,u);return"\n\n"+s+o+"\n"+a.replace(/\n$/,"")+"\n"+s+"\n\n"}},u.horizontalRule={filter:"hr",replacement:function(e,n,t){return"\n\n"+t.hr+"\n\n"}},u.inlineLink={
+filter:function(e,n){return"inlined"===n.linkStyle&&"A"===e.nodeName&&e.getAttribute("href")},replacement:function(e,n){var t=n.getAttribute("href")
+;t&&(t=t.replace(/([()])/g,"\\$1"));var r=c(n.getAttribute("title"));return r&&(r=' "'+r.replace(/"/g,'\\"')+'"'),"["+e+"]("+t+r+")"}},u.referenceLink={filter:function(e,n){
+return"referenced"===n.linkStyle&&"A"===e.nodeName&&e.getAttribute("href")},replacement:function(e,n,t){var r,i,o=n.getAttribute("href"),a=c(n.getAttribute("title"))
+;switch(a&&(a=' "'+a+'"'),t.linkReferenceStyle){case"collapsed":r="["+e+"][]",i="["+e+"]: "+o+a;break;case"shortcut":r="["+e+"]",i="["+e+"]: "+o+a;break;default:
+var l=this.references.length+1;r="["+e+"]["+l+"]",i="["+l+"]: "+o+a}return this.references.push(i),r},references:[],append:function(e){var n=""
+;return this.references.length&&(n="\n\n"+this.references.join("\n")+"\n\n",this.references=[]),n}},u.emphasis={filter:["em","i"],replacement:function(e,n,t){
+return e.trim()?t.emDelimiter+e+t.emDelimiter:""}},u.strong={filter:["strong","b"],replacement:function(e,n,t){return e.trim()?t.strongDelimiter+e+t.strongDelimiter:""}},u.code={
+filter:function(e){var n=e.previousSibling||e.nextSibling,t="PRE"===e.parentNode.nodeName&&!n;return"CODE"===e.nodeName&&!t},replacement:function(e){if(!e)return""
+;e=e.replace(/\r?\n|\r/g," ");for(var n=/^`|^ .*?[^ ].* $|`$/.test(e)?" ":"",t="`",r=e.match(/`+/gm)||[];-1!==r.indexOf(t);)t+="`";return t+n+e+n+t}},u.image={filter:"img",
+replacement:function(e,n){var t=c(n.getAttribute("alt")),r=n.getAttribute("src")||"",i=c(n.getAttribute("title"));return r?"!["+t+"]("+r+(i?' "'+i+'"':"")+")":""}},s.prototype={
+add:function(e,n){this.array.unshift(n)},keep:function(e){this._keep.unshift({filter:e,replacement:this.keepReplacement})},remove:function(e){this._remove.unshift({filter:e,
+replacement:function(){return""}})},forNode:function(e){
+return e.isBlank?this.blankRule:(n=f(this.array,e,this.options))||(n=f(this._keep,e,this.options))||(n=f(this._remove,e,this.options))?n:this.defaultRule;var n},
+forEach:function(e){for(var n=0;n<this.array.length;n++)e(this.array[n],n)}};var g="undefined"!=typeof window?window:{};var m,v,A=function(){var e=g.DOMParser,n=!1;try{
+(new e).parseFromString("","text/html")&&(n=!0)}catch(e){}return n}()?g.DOMParser:(m=function(){},function(){var e=!1;try{document.implementation.createHTMLDocument("").open()
+}catch(n){g.ActiveXObject&&(e=!0)}return e}()?m.prototype.parseFromString=function(e){var n=new window.ActiveXObject("htmlfile");return n.designMode="on",n.open(),n.write(e),
+n.close(),n}:m.prototype.parseFromString=function(e){var n=document.implementation.createHTMLDocument("");return n.open(),n.write(e),n.close(),n},m);function y(e,n){var r
+;"string"==typeof e?r=(v=v||new A).parseFromString('<x-turndown id="turndown-root">'+e+"</x-turndown>","text/html").getElementById("turndown-root"):r=e.cloneNode(!0)
+;return function(e){var n=e.element,t=e.isBlock,r=e.isVoid,i=e.isPre||function(e){return"PRE"===e.nodeName};if(n.firstChild&&!i(n)){for(var o=null,a=!1,l=null,u=h(l,n,i);u!==n;){
+if(3===u.nodeType||4===u.nodeType){var c=u.data.replace(/[ \r\n\t]+/g," ");if(o&&!/ $/.test(o.data)||a||" "!==c[0]||(c=c.substr(1)),!c){u=p(u);continue}u.data=c,o=u}else{
+if(1!==u.nodeType){u=p(u);continue}t(u)||"BR"===u.nodeName?(o&&(o.data=o.data.replace(/ $/,"")),o=null,a=!1):r(u)||i(u)?(o=null,a=!0):o&&(a=!1)}var s=h(l,u,i);l=u,u=s}
+o&&(o.data=o.data.replace(/ $/,""),o.data||p(o))}}({element:r,isBlock:t,isVoid:i,isPre:n.preformattedCode?N:null}),r}function N(e){return"PRE"===e.nodeName||"CODE"===e.nodeName}
+function E(e,n){return e.isBlock=t(e),e.isCode="CODE"===e.nodeName||e.parentNode.isCode,e.isBlank=function(e){return!i(e)&&!function(e){return a(e,o)
+}(e)&&/^\s*$/i.test(e.textContent)&&!function(e){return l(e,r)}(e)&&!function(e){return l(e,o)}(e)}(e),e.flankingWhitespace=function(e,n){
+if(e.isBlock||n.preformattedCode&&e.isCode)return{leading:"",trailing:""};var t=(r=e.textContent,i=r.match(/^(([ \t\r\n]*)(\s*))(?:(?=\S)[\s\S]*\S)?((\s*?)([ \t\r\n]*))$/),{
+leading:i[1],leadingAscii:i[2],leadingNonAscii:i[3],trailing:i[4],trailingNonAscii:i[5],trailingAscii:i[6]});var r,i;t.leadingAscii&&T("left",e,n)&&(t.leading=t.leadingNonAscii)
+;t.trailingAscii&&T("right",e,n)&&(t.trailing=t.trailingNonAscii);return{leading:t.leading,trailing:t.trailing}}(e,n),e}function T(e,n,r){var i,o,a
+;return"left"===e?(i=n.previousSibling,
+o=/ $/):(i=n.nextSibling,o=/^ /),i&&(3===i.nodeType?a=o.test(i.nodeValue):r.preformattedCode&&"CODE"===i.nodeName?a=!1:1!==i.nodeType||t(i)||(a=o.test(i.textContent))),a}
+var R=Array.prototype.reduce,C=[[/\\/g,"\\\\"],[/\*/g,"\\*"],[/^-/g,"\\-"],[/^\+ /g,"\\+ "],[/^(=+)/g,"\\$1"],[/^(#{1,6}) /g,"\\$1 "],[/`/g,"\\`"],[/^~~~/g,"\\~~~"],[/\[/g,"\\["],[/\]/g,"\\]"],[/^>/g,"\\>"],[/_/g,"\\_"],[/^(\d+)\. /g,"$1\\. "]]
+;function k(e){if(!(this instanceof k))return new k(e);var n={rules:u,headingStyle:"setext",hr:"* * *",bulletListMarker:"*",codeBlockStyle:"indented",fence:"```",emDelimiter:"_",
+strongDelimiter:"**",linkStyle:"inlined",linkReferenceStyle:"full",br:"  ",preformattedCode:!1,blankReplacement:function(e,n){return n.isBlock?"\n\n":""},
+keepReplacement:function(e,n){return n.isBlock?"\n\n"+n.outerHTML+"\n\n":n.outerHTML},defaultReplacement:function(e,n){return n.isBlock?"\n\n"+e+"\n\n":e}}
+;this.options=function(e){for(var n=1;n<arguments.length;n++){var t=arguments[n];for(var r in t)t.hasOwnProperty(r)&&(e[r]=t[r])}return e}({},n,e),this.rules=new s(this.options)}
+function b(e){var n=this;return R.call(e.childNodes,function(e,t){var r=""
+;return 3===(t=new E(t,n.options)).nodeType?r=t.isCode?t.nodeValue:n.escape(t.nodeValue):1===t.nodeType&&(r=D.call(n,t)),S(e,r)},"")}function O(e){var n=this
+;return this.rules.forEach(function(t){"function"==typeof t.append&&(e=S(e,t.append(n.options)))}),e.replace(/^[\t\r\n]+/,"").replace(/[\t\r\n\s]+$/,"")}function D(e){
+var n=this.rules.forNode(e),t=b.call(this,e),r=e.flankingWhitespace;return(r.leading||r.trailing)&&(t=t.trim()),r.leading+n.replacement(t,e,this.options)+r.trailing}
+function S(e,n){var t=function(e){for(var n=e.length;n>0&&"\n"===e[n-1];)n--;return e.substring(0,n)}(e),r=n.replace(/^\n*/,""),i=Math.max(e.length-t.length,n.length-r.length)
+;return t+"\n\n".substring(0,i)+r}return k.prototype={turndown:function(e){if(!function(e){
+return null!=e&&("string"==typeof e||e.nodeType&&(1===e.nodeType||9===e.nodeType||11===e.nodeType))
+}(e))throw new TypeError(e+" is not a string, or an element/document/fragment node.");if(""===e)return"";var n=b.call(this,new y(e,this.options));return O.call(this,n)},
+use:function(e){if(Array.isArray(e))for(var n=0;n<e.length;n++)this.use(e[n]);else{if("function"!=typeof e)throw new TypeError("plugin must be a Function or an Array of Functions")
+;e(this)}return this},addRule:function(e,n){return this.rules.add(e,n),this},keep:function(e){return this.rules.keep(e),this},remove:function(e){return this.rules.remove(e),this},
+escape:function(e){return C.reduce(function(e,n){return e.replace(n[0],n[1])},e)}},k}();
+  </script>
+  <div class="contactSheet" id="contactSheet" hidden>
+    <div class="contactBackdrop" data-close-contact></div>
+    <div class="contactPanel" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+      <div class="contactHead">
+        <div class="contactTitleWrap">
+          <span class="contactBadge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg></span>
+          <h2 id="contactTitle" data-i18n="contact.title">Contact</h2>
+        </div>
+        <button class="contactClose" type="button" data-close-contact aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <form id="contactForm" novalidate>
+        <label class="cField"><span data-i18n="contact.name">Name</span>
+          <input class="cInput" id="cfName" name="name" type="text" required maxlength="100" autocomplete="name">
+        </label>
+        <label class="cField"><span data-i18n="contact.email">Email</span>
+          <input class="cInput" id="cfEmail" name="email" type="email" required maxlength="200" autocomplete="email">
+        </label>
+        <label class="cField"><span data-i18n="contact.message">Message</span>
+          <textarea class="cInput" id="cfMessage" name="message" rows="5" required minlength="10" maxlength="5000"></textarea>
+        </label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="cSend" id="cfSend" type="submit"><span data-i18n="contact.send">Send</span></button>
+        <p class="cStatus" id="contactStatus" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+  <script>
+    // Register the service worker so the page's assets are cached
+    // and the tool keeps working without an internet connection.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
