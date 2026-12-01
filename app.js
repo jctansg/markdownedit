@@ -18,11 +18,14 @@ applyStaticI18n();
       // Markdown Edit app: a contenteditable rich-text editor with a live Markdown
       // preview. All state lives in memory and localStorage; nothing is
       // uploaded anywhere.
+      /** Query the first element matching a CSS selector. @param {string} selector @returns {Element|null} */
       const $ = selector => document.querySelector(selector);
+      /** Query all elements matching a CSS selector. @param {string} selector @returns {Element[]} */
       const $$ = selector => [...document.querySelectorAll(selector)];
       const editor = $('#editor');
       const STORAGE_KEY = 'markdownedit';
       const MAX_HTML = 2000000;
+      /** Escape HTML special chars so a value can be safely interpolated into markup strings. @param {*} value @returns {string} */
       const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
       let markdown = '', saved = false, dirty = false, storageLocked = false, lastStored = null;
       let saveTimer = 0, outputFrame = 0, toastTimer = 0;
@@ -34,6 +37,12 @@ applyStaticI18n();
 
       // ---------- HTML sanitizing ----------
       // Accept only web/mail/tel links; anything else is dropped so pasted HTML cannot navigate anywhere unsafe.
+      /**
+       * Return the URL unchanged when it uses a safe protocol (http/https/mailto/tel),
+       * else null. Rejects whitespace/control chars/backslashes that could smuggle navigation.
+       * @param {string} value - candidate URL
+       * @returns {string|null} the URL if safe, otherwise null
+       */
       function safeURL(value) {
         const url = String(value || '').trim();
         if (!url || /[\u0000-\u0020\u007f\\]/.test(url)) return null;
@@ -46,12 +55,26 @@ applyStaticI18n();
 
       // Templates are inert: pasted scripts, images and frames never enter the live document.
       // Rebuild pasted or loaded HTML from scratch, keeping only formatting tags and safe links.
+      /**
+       * Rebuild HTML into an inert allowlist tree — scripts, images, forms and other
+       * active content are stripped or flattened to text.
+       * @param {string} html - raw HTML to sanitize
+       * @returns {HTMLElement} a <div> container holding the sanitized nodes
+       */
       function sanitize(html) {
         const source = document.createElement('template');
         source.innerHTML = html;
         const allowed = new Set(['P', 'DIV', 'BR', 'STRONG', 'EM', 'DEL', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'PRE', 'CODE', 'A', 'HR']);
         const blocked = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'SVG', 'MATH', 'FORM', 'INPUT', 'BUTTON', 'TEXTAREA', 'SELECT', 'TEMPLATE', 'META', 'LINK', 'BASE', 'NOSCRIPT', 'AUDIO', 'VIDEO']);
         const aliases = { B: 'STRONG', I: 'EM', S: 'DEL', STRIKE: 'DEL' };
+        /**
+         * Recursively copy allowed nodes into a fresh fragment, mapping inline
+         * style-based emphasis onto semantic tags. Depth-capped so hostile
+         * nesting cannot exhaust the stack.
+         * @param {Node} parent - node whose children are cleaned
+         * @param {number} [depth=0] - current recursion depth
+         * @returns {DocumentFragment} sanitized children of parent
+         */
         function clean(parent, depth = 0) {
           const fragment = document.createDocumentFragment();
           if (depth > 80) { fragment.textContent = parent.textContent || ''; return fragment; }
@@ -133,7 +156,19 @@ applyStaticI18n();
 
       // ---------- Markdown conversion (Turndown) ----------
       // Flatten a <pre> block back to plain text, preserving line breaks between block children.
+      /**
+       * Extract plain text from a <pre> subtree, emitting newlines for <br>
+       * and between block-level children.
+       * @param {Element} element - the <pre> element
+       * @returns {string} plain text with \n line breaks (ZWSP stripped)
+       */
       function codeText(element) {
+        /**
+         * Flatten one node's text; block children get a trailing \n unless
+         * they already end with one.
+         * @param {Node} node
+         * @returns {string}
+         */
         function read(node) {
           if (node.nodeType === Node.TEXT_NODE) return node.data;
           if (node.nodeType !== Node.ELEMENT_NODE) return '';
@@ -150,6 +185,13 @@ applyStaticI18n();
         headingStyle: 'atx', hr: '---', bulletListMarker: '-', codeBlockStyle: 'fenced',
         fence: '```', emDelimiter: '*', strongDelimiter: '**', linkStyle: 'inlined', preformattedCode: true
       });
+      /**
+       * Escape a text node for Markdown output: HTML entities first, then
+       * backslash-escape Markdown metacharacters and neutralize line-leading
+       * constructs (lists, headings, setext, hr) that would change meaning.
+       * @param {string} text - raw text from the DOM
+       * @returns {string} Markdown-escaped text
+       */
       converter.escape = text => text.replace(/&/g, '&amp;').replace(/[\\`*_[\]<>~|]/g, '\\$&')
         .replace(/^-/, '\\-').replace(/^\+ /, '\\+ ').replace(/^(=+)/, '\\$1')
         .replace(/^(#{1,6}) /, '\\$1 ').replace(/^(\d+)([.)]) /, '$1\\$2 ');
@@ -161,6 +203,7 @@ applyStaticI18n();
         filter: 'pre',
         replacement: (content, node) => {
           const text = codeText(node);
+          // Fence must be longer than any backtick run inside the code, else it would close early.
           const runs = text.match(/`+/g) || [];
           const fence = '`'.repeat(Math.max(3, ...runs.map(run => run.length + 1)));
           const language = node.querySelector('code')?.className.match(/(?:^|\s)language-([a-zA-Z0-9_-]+)/)?.[1] || '';
@@ -170,6 +213,7 @@ applyStaticI18n();
       converter.addRule('safeInlineLinks', {
         filter: node => node.nodeName === 'A' && !!node.getAttribute('href'),
         replacement: (content, node) => {
+          // Angle-bracket link destination can't contain <, >, \, or whitespace — percent-encode stragglers.
           const href = node.getAttribute('href').replace(/[<>"\\]/g, char => '%' + char.charCodeAt(0).toString(16).toUpperCase());
           const title = (node.getAttribute('title') || '').replace(/[\r\n]+/g, ' ').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
           return '[' + (content || href) + '](<' + href + '>' + (title ? ' "' + title + '"' : '') + ')';
@@ -178,6 +222,12 @@ applyStaticI18n();
 
       // ---------- selection bookmarks ----------
       // Express a DOM node's position as a list of child indexes so selections survive re-renders.
+      /**
+       * Express a node's position as a list of child indexes from #editor,
+       * so selections survive DOM re-renders.
+       * @param {Node} node - node inside the editor
+       * @returns {number[]|null} index path, or null if node is outside the editor
+       */
       function nodePath(node) {
         const path = [];
         while (node && node !== editor) {
@@ -189,6 +239,10 @@ applyStaticI18n();
         return node === editor ? path : null;
       }
       // Capture the current selection as a path-based bookmark (null when it is outside the editor).
+      /**
+       * Capture the current selection as a path-based bookmark.
+       * @returns {object|null} {start,end,startOffset,endOffset,backward} or null when outside the editor
+       */
       function bookmark() {
         const selection = getSelection();
         if (!selection.rangeCount || !editor.contains(selection.anchorNode) || !editor.contains(selection.focusNode)) return null;
@@ -200,6 +254,12 @@ applyStaticI18n();
         };
       }
       // Resolve a bookmark path back to a DOM node inside the editor.
+      /**
+       * Resolve a bookmark index path back to a DOM node inside the editor,
+       * clamping out-of-range indexes to the last child.
+       * @param {number[]} [path] - index path produced by nodePath
+       * @returns {Node} the resolved node (may be the editor itself for an empty path)
+       */
       function pathNode(path) {
         let node = editor;
         for (const index of path || []) {
@@ -209,6 +269,13 @@ applyStaticI18n();
         return node;
       }
       // Re-apply a saved bookmark, clamping offsets so stale paths cannot throw.
+      /**
+       * Focus the editor and re-apply a bookmark (defaults to the last known
+       * selection, or end-of-document). Offsets are clamped so stale paths
+       * cannot throw.
+       * @param {object} [value] - bookmark from bookmark()
+       * @returns {Range} the applied DOM range
+       */
       function restoreSelection(value = lastSelection) {
         editor.focus({ preventScroll: true });
         const selection = getSelection();
@@ -225,6 +292,10 @@ applyStaticI18n();
         return range;
       }
       // Move the caret to the end of an element (after inserting blocks or resetting the doc).
+      /**
+       * Move the caret to the end of an element and refresh lastSelection.
+       * @param {Element} element - element inside the editor
+       */
       function caretAtEnd(element) {
         editor.focus({ preventScroll: true });
         const range = document.createRange();
@@ -236,6 +307,10 @@ applyStaticI18n();
         lastSelection = bookmark();
       }
       // Return the element node at the caret, or null when the selection is outside the editor.
+      /**
+       * Return the element node at the caret.
+       * @returns {Element|null} caret element, or null when selection is outside the editor
+       */
       function selectionElement() {
         const selection = getSelection();
         const node = selection.anchorNode;
@@ -243,18 +318,39 @@ applyStaticI18n();
         return node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
       }
       // Find the nearest ancestor matching a selector that still lives inside the editor.
+      /**
+       * Find the nearest ancestor of the caret matching a selector, only if
+       * it lives inside the editor.
+       * @param {string} selector - CSS selector
+       * @returns {Element|null} matching ancestor or null
+       */
       function inside(selector) {
         const element = selectionElement()?.closest(selector);
         return element && editor.contains(element) ? element : null;
       }
       // ---------- document state & undo history ----------
       // Capture everything undo needs: HTML, filename and selection.
+      /**
+       * Capture everything an undo step needs: editor HTML, filename and selection.
+       * @returns {object} {html, name, selection}
+       */
       function snapshot() {
         return { html: editor.innerHTML, name: $('#filename').value, selection: bookmark() || lastSelection };
       }
       // Two snapshots are equal only if content, filename and selection all match.
+      /**
+       * Whether two snapshots have identical content and filename (selection
+       * is ignored — caret moves alone are not document changes).
+       * @param {object} a - snapshot
+       * @param {object} b - snapshot
+       * @returns {boolean}
+       */
       function sameDocument(a, b) { return a && b && a.html === b.html && a.name === b.name; }
       // The editor must always contain at least one empty paragraph to keep the caret valid.
+      /**
+       * Guarantee the editor contains at least one empty paragraph so the
+       * caret always has a valid host.
+       */
       function ensureDocument() {
         if (!editor.childNodes.length) {
           editor.innerHTML = '<p><br></p>';
@@ -262,6 +358,14 @@ applyStaticI18n();
         }
       }
       // Record a document change: push undo state, clear redo, queue preview and save.
+      /**
+       * Record a document change: push the before-snapshot onto the undo stack
+       * (unless an equivalent grouped edit just happened), clear redo, and
+       * refresh preview, save timer and toolbar.
+       * @param {object} [before] - snapshot to push; defaults to lastDocument
+       * @param {string} [group] - typing-group key; same group within ~900ms coalesces into one undo step
+       * @sideeffect mutates undoStack/redoStack, dirty/saved flags; schedules preview and save
+       */
       function commit(before = lastDocument, group = '') {
         ensureDocument();
         const after = snapshot();
@@ -283,6 +387,12 @@ applyStaticI18n();
         updateToolbar();
       }
       // Run a DOM mutation, then commit the before/after snapshots as one undo step.
+      /**
+       * Restore selection, run a DOM-mutating action, then commit the
+       * before/after snapshots as a single undo step. The `applying` flag
+       * suppresses input-event handling during the mutation.
+       * @param {Function} action - synchronous DOM mutation
+       */
       function transact(action) {
         restoreSelection();
         const before = snapshot();
@@ -292,6 +402,12 @@ applyStaticI18n();
         commit(before);
       }
       // Move through the undo/redo stacks and restore the matching snapshot.
+      /**
+       * Move one step through the undo/redo stacks: push the current snapshot
+       * onto the opposite stack, restore the popped snapshot, and refresh
+       * preview, save and toolbar. No-op while an IME composition is active.
+       * @param {'undo'|'redo'} direction
+       */
       function history(direction) {
         if (composing) return;
         const from = direction === 'undo' ? undoStack : redoStack;
@@ -315,6 +431,12 @@ applyStaticI18n();
 
       // ---------- preview & stats ----------
       // Derive a safe .md filename from the title, capped for common filesystem limits.
+      /**
+       * Derive a filesystem-safe .md filename from the title input. Unsafe
+       * characters become '-', an existing .md/.markdown extension is kept,
+       * and the result is capped at 100 chars / ~240 UTF-8 bytes.
+       * @returns {string} filename like "My notes.md"
+       */
       function fileName() {
         const name = $('#filename').value.trim().replace(/[<>:"/\\|?*\u0000-\u001f\u007f]/g, '-').replace(/[. ]+$/, '');
         const extension = name.match(/\.(?:md|markdown)$/i)?.[0] || '.md';
@@ -328,6 +450,13 @@ applyStaticI18n();
         return (base.replace(/[. ]+$/, '') || t('file.untitled')) + extension;
       }
       // Apply lightweight Markdown syntax coloring to one preview line.
+      /**
+       * Apply lightweight Markdown syntax coloring to one preview line,
+       * wrapping code/heading/quote/list/emphasis tokens in CSS classes.
+       * @param {string} text - one line of generated Markdown
+       * @param {boolean} inCode - true while inside a fenced code block
+       * @returns {string} HTML for the highlighted line
+       */
       function highlightLine(text, inCode) {
         if (inCode || /^`{3,}/.test(text)) return `<span class="md-code">${escapeHTML(text)}</span>`;
         if (/^#{1,6}\s/.test(text)) return `<span class="md-heading">${escapeHTML(text)}</span>`;
@@ -345,11 +474,21 @@ applyStaticI18n();
         return result + escapeHTML(text.slice(position));
       }
       // Schedule a preview rebuild on the next animation frame (coalesces rapid edits).
+      /**
+       * Schedule a preview rebuild on the next animation frame, cancelling any
+       * pending one so rapid edits coalesce into a single update.
+       */
       function queueOutput() {
         cancelAnimationFrame(outputFrame);
         outputFrame = requestAnimationFrame(updateOutput);
       }
       // Rebuild the Markdown preview, stats and toolbar state from the current document.
+      /**
+       * Rebuild the Markdown preview, word/char/reading-time stats, filename
+       * display and toolbar state from the current document. Also updates the
+       * module-level `markdown` string used by copy/export.
+       * @sideeffect writes to several #… DOM nodes and module state
+       */
       function updateOutput() {
         cancelAnimationFrame(outputFrame);
         const clean = sanitize(editor.innerHTML);
@@ -380,22 +519,41 @@ applyStaticI18n();
 
       // ---------- persistence ----------
       // Show the persistent storage warning banner.
+      /**
+       * Show the persistent storage warning banner with a message.
+       * @param {string} message - localized warning text
+       */
       function storageNotice(message) {
         $('#storage-notice').textContent = message;
         $('#storage-notice').hidden = false;
       }
       // Update the save indicator text/state for the current save situation.
+      /**
+       * Update the save-status indicator text and unsaved styling.
+       * @param {boolean} [waiting=false] - true while a debounced save is pending
+       */
       function updateSaveStatus(waiting = false) {
         $('#save-label').textContent = waiting && !storageLocked ? t('save.saving') : saved ? t('save.saved') : dirty || storageLocked ? t('save.unsavedTab') : t('save.example');
         $('#save-status').classList.toggle('unsaved', !saved && (dirty || storageLocked) && !waiting);
       }
       // Debounce localStorage writes so typing does not thrash storage.
+      /**
+       * Debounce the localStorage write by 250ms so typing does not thrash
+       * storage; shows the "saving" indicator meanwhile.
+       */
       function scheduleSave() {
         clearTimeout(saveTimer);
         updateSaveStatus(true);
         saveTimer = setTimeout(save, 250);
       }
       // Persist the draft to localStorage, detecting writes from other tabs.
+      /**
+       * Persist the draft (name + editor HTML) to localStorage. Detects writes
+       * from other tabs by comparing the stored value with lastStored and
+       * locks saving when they diverge; failures show a notice instead of
+       * throwing.
+       * @sideeffect writes localStorage, updates saved/storageLocked/lastStored
+       */
       function save() {
         clearTimeout(saveTimer);
         saveTimer = 0;
@@ -422,6 +580,12 @@ applyStaticI18n();
         updateSaveStatus();
       }
       // Restore the saved draft (or the sample) into the editor on startup.
+      /**
+       * Restore the saved draft (or the localized sample) into the editor on
+       * startup. Malformed or oversized stored data falls back to the sample
+       * and locks storage with a notice.
+       * @sideeffect replaces editor content, sets name/saved/storageLocked
+       */
       function load() {
         editor.innerHTML = t('editor.sample');
         try {
@@ -447,6 +611,11 @@ applyStaticI18n();
 
       // ---------- editing commands ----------
       // Sync toolbar pressed/disabled states with the current selection and history.
+      /**
+       * Sync toolbar button aria-pressed/disabled states with the current
+       * selection context (bold/italic/code/link/quote/lists) and undo history.
+       * @sideeffect updates toolbar DOM and may refresh lastSelection
+       */
       function updateToolbar() {
         const element = selectionElement();
         if (element && !$('dialog[open]')) lastSelection = bookmark();
@@ -467,16 +636,32 @@ applyStaticI18n();
         $('#redo-button').disabled = !redoStack.length;
       }
       // Run a native editing command; styleWithCSS stays off to keep markup semantic.
+      /**
+       * Run a native document.execCommand. styleWithCSS and
+       * defaultParagraphSeparator are pinned so output markup stays semantic.
+       * @param {string} command - execCommand name (e.g. 'bold', 'insertHTML')
+       * @param {*} [value=null] - command value
+       * @returns {boolean} whether the command succeeded
+       */
       function exec(command, value = null) {
         document.execCommand('styleWithCSS', false, false);
         document.execCommand('defaultParagraphSeparator', false, 'p');
         return document.execCommand(command, false, value);
       }
       // Apply the block type chosen in the block dropdown (paragraph or heading).
+      /**
+       * Apply the block type chosen in the block dropdown (p or h1–h6).
+       * @param {string} tag - lowercase tag name
+       */
       function setBlock(tag) {
         transact(() => exec('formatBlock', '<' + tag + '>'));
       }
       // Toggle <code> on the selection, unwrapping existing code first.
+      /**
+       * Toggle inline <code> on the selection: unwraps an existing inline
+       * code span, otherwise wraps the selection (or inserts an empty span
+       * with a ZWSP caret host).
+       */
       function toggleInlineCode() {
         transact(() => {
           const current = inside('code');
@@ -496,6 +681,10 @@ applyStaticI18n();
         });
       }
       // Convert the current block to or from a fenced <pre><code> block.
+      /**
+       * Convert the current block to or from a <pre> code block. Converting
+       * back preserves line breaks as <br> inside a paragraph.
+       */
       function toggleCodeBlock() {
         transact(() => {
           const current = inside('pre');
@@ -508,6 +697,10 @@ applyStaticI18n();
         });
       }
       // Toggle blockquote formatting on the current block(s).
+      /**
+       * Toggle blockquote formatting on the current block(s). Unwrapping
+       * restores block children or merges contents into a paragraph.
+       */
       function toggleQuote() {
         transact(() => {
           const quote = inside('blockquote');
@@ -526,6 +719,10 @@ applyStaticI18n();
         });
       }
       // Leave a code block with Enter, splitting into a normal paragraph after it.
+      /**
+       * Leave the enclosing <pre> code block, inserting a fresh paragraph
+       * after it with the caret inside.
+       */
       function exitCodeBlock() {
         transact(() => {
           const pre = inside('pre');
@@ -537,6 +734,10 @@ applyStaticI18n();
         });
       }
       // Insert an <hr> at the caret.
+      /**
+       * Insert a horizontal rule at the caret, followed by an empty
+       * paragraph so typing can continue after it.
+       */
       function insertDivider() {
         transact(() => {
           exec('insertHorizontalRule');
@@ -549,6 +750,12 @@ applyStaticI18n();
         });
       }
       // Insert plain text, used by the insert-code affordance.
+      /**
+       * Insert plain text at the caret (used for code-block content).
+       * A trailing newline gets a ZWSP caret host appended, otherwise
+       * browsers would place the caret before the newline.
+       * @param {string} text - text to insert (newlines normalized to \n)
+       */
       function insertCodeText(text) {
         const range = getSelection().getRangeAt(0);
         range.deleteContents();
@@ -564,6 +771,13 @@ applyStaticI18n();
         lastSelection = bookmark();
       }
       // Sanitize pasted content and insert it at the caret.
+      /**
+       * Sanitize pasted clipboard content and insert it at the caret.
+       * Inside <pre> the text is inserted literally; elsewhere sanitized HTML
+       * or plain text is used.
+       * @param {string} html - text/html clipboard payload
+       * @param {string} text - text/plain clipboard payload
+       */
       function insertPaste(html, text) {
         if (html.length > MAX_HTML || text.length > MAX_HTML) { toast(t('toast.pasteLarge')); return; }
         transact(() => {
@@ -575,11 +789,22 @@ applyStaticI18n();
 
       // ---------- dialogs & feedback ----------
       // Update the screen-reader live region.
+      /**
+       * Update the aria-live region; deferred a frame so repeated writes
+       * are announced reliably.
+       * @param {string} message - announcement text
+       */
       function announce(message) {
         $('#announcer').textContent = '';
         requestAnimationFrame(() => { $('#announcer').textContent = message; });
       }
       // Show a transient toast, optionally with an Undo action.
+      /**
+       * Show a transient toast notification, optionally with an Undo button.
+       * Also announces the message to screen readers.
+       * @param {string} message - toast text
+       * @param {boolean} [undo=false] - show the Undo action and extend display time
+       */
       function toast(message, undo = false) {
         clearTimeout(toastTimer);
         $('#toast-text').textContent = message;
@@ -589,15 +814,31 @@ applyStaticI18n();
         toastTimer = setTimeout(() => $('#toast').classList.remove('show'), undo ? 6500 : 4000);
       }
       // Open a <dialog> modal and remember what opened it for focus restore.
+      /**
+       * Open a modal <dialog> and remember its opener plus the current
+       * selection so focus can be restored on close.
+       * @param {HTMLDialogElement} dialog - dialog element to open
+       * @param {Element} [opener] - element to refocus later (defaults to activeElement)
+       */
       function showDialog(dialog, opener) {
         modalOpeners.set(dialog, { opener: opener || document.activeElement, selection: bookmark() || lastSelection });
         dialog.showModal();
       }
       // Close a dialog and restore focus to its opener.
+      /**
+       * Close a dialog, tagging it 'changed' in returnValue when the close
+       * resulted from a content edit; the close handler restores focus.
+       * @param {HTMLDialogElement} dialog
+       * @param {boolean} [changed=false] - mark the dialog result as 'changed'
+       */
       function closeDialog(dialog, changed = false) {
         dialog.close(changed ? 'changed' : '');
       }
       // Open the link dialog seeded with the current selection or link.
+      /**
+       * Seed and open the link dialog from the current selection or the
+       * <a> element at the caret.
+       */
       function openLink() {
         restoreSelection();
         linkSelection = bookmark();
@@ -611,6 +852,11 @@ applyStaticI18n();
         $('#link-url').focus();
       }
       // Apply the URL/title from the link form to the selection.
+      /**
+       * Validate and apply the link form: updates the existing link element,
+       * converts a matching selection via execCommand, or inserts a new <a>.
+       * @param {Event} event - form submit event
+       */
       function saveLink(event) {
         event.preventDefault();
         const href = safeURL($('#link-url').value);
@@ -635,6 +881,10 @@ applyStaticI18n();
         editingLink = null;
       }
       // Unwrap the link at the caret, keeping its text.
+      /**
+       * Unwrap the link at the caret, keeping its text (execCommand 'unlink'
+       * fallback when no stored link element exists).
+       */
       function removeLink() {
         closeDialog($('#link-dialog'), true);
         lastSelection = linkSelection;
@@ -649,6 +899,12 @@ applyStaticI18n();
       }
       // ---------- clipboard & export ----------
       // Copy the generated Markdown to the clipboard.
+      /**
+       * Copy the generated Markdown to the clipboard. Falls back to a dialog
+       * with a pre-selected textarea when the async Clipboard API is
+       * unavailable or denied.
+       * @async
+       */
       async function copyMarkdown() {
         updateOutput();
         const text = markdown;
@@ -664,6 +920,10 @@ applyStaticI18n();
         }
       }
       // Trigger a .md file download.
+      /**
+       * Download the generated Markdown as a .md file named after the title.
+       * @sideeffect creates and clicks a temporary <a download> element
+       */
       function exportMarkdown() {
         updateOutput();
         const url = URL.createObjectURL(new Blob([markdown], { type: 'text/markdown;charset=utf-8' }));
@@ -843,6 +1103,10 @@ applyStaticI18n();
         const langFull = langBtn.querySelector('.lang-full');
         const langCode = langBtn.querySelector('.lang-code');
         const curFile = location.pathname.split('/').pop() || 'index.html';
+        /**
+         * Mark the menu item matching the current page file and update the
+         * button label (full name + short code).
+         */
         const markLang = () => {
           langItems.forEach(li => {
             const on = li.dataset.value === curFile;
@@ -850,6 +1114,7 @@ applyStaticI18n();
             if (on) { langFull.textContent = li.dataset.full; langCode.textContent = li.dataset.code; }
           });
         };
+        /** Close the language menu and reset aria-expanded. */
         const closeLang = () => { langMenu.hidden = true; langBtn.setAttribute('aria-expanded', 'false'); };
         markLang();
         langBtn.addEventListener('click', e => {
@@ -886,6 +1151,7 @@ applyStaticI18n();
       const contactStatus = document.getElementById('contactStatus');
       const cfSend = document.getElementById('cfSend');
 
+      /** Hide the contact sheet overlay. */
       function closeContact(){ if (contactSheet) contactSheet.hidden = true; }
       contactBtns.forEach(btn => btn.addEventListener('click', () => {
         if (!contactSheet) return;
@@ -900,6 +1166,11 @@ applyStaticI18n();
       if (contactForm) contactForm.addEventListener('submit', async ev => {
         ev.preventDefault();
         if (cfSend.disabled) return;
+        /**
+         * Render the contact-form status line with ok/error styling.
+         * @param {string} msg - status text
+         * @param {boolean} ok - true for success styling, false for error
+         */
         const status = (msg, ok) => {
           contactStatus.hidden = false;
           contactStatus.textContent = msg;
