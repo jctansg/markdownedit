@@ -2,14 +2,14 @@
  * Service worker — Markdown Edit PWA
  * Cache-first for allow-listed CDN assets, network-first for same-origin
  * files (cache used as the offline fallback).
- * Cache name: markdown-edit-v1. CDN hosts allowed: fonts.googleapis.com,
+ * Cache name: markdown-edit-v2. CDN hosts allowed: fonts.googleapis.com,
  * fonts.gstatic.com (all libraries are bundled inline).
  */
 // Service worker for Markdown Edit.
 // Goal: after the first online visit, the page and CDN assets needed to
 // run the tool are in the Cache API, so it keeps working offline.
 
-const CACHE = 'markdown-edit-v1';
+const CACHE = 'markdown-edit-v2';
 
 // Origins we treat as immutable CDN assets (versioned URLs, safe to cache
 // aggressively). Covers Google Fonts — the only external dependency the

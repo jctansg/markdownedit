@@ -8,9 +8,8 @@
  * Deps: Turndown 7.2.0 bundled inline in index.html (HTML → Markdown);
  * all other code is self-contained. No uploads, no backend.
  */
-import { t, applyStaticI18n } from './i18n.js';
+import { t } from '../lib/i18n.js';
 
-applyStaticI18n();
 
 (function () {
     'use strict';
@@ -1102,14 +1101,14 @@ applyStaticI18n();
         const langItems = [...langMenu.querySelectorAll('li')];
         const langFull = langBtn.querySelector('.lang-full');
         const langCode = langBtn.querySelector('.lang-code');
-        const curFile = location.pathname.split('/').pop() || 'index.html';
+        const curLang = document.documentElement.dataset.lang || 'en';
         /**
          * Mark the menu item matching the current page file and update the
          * button label (full name + short code).
          */
         const markLang = () => {
           langItems.forEach(li => {
-            const on = li.dataset.value === curFile;
+            const on = li.dataset.lang === curLang;
             li.setAttribute('aria-selected', on ? 'true' : 'false');
             if (on) { langFull.textContent = li.dataset.full; langCode.textContent = li.dataset.code; }
           });
